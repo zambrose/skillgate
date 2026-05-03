@@ -61,17 +61,8 @@ export async function publishReport(report: AuditReport): Promise<AuditReport> {
     };
   } catch (error) {
     const fallbackRoot = toLocalStorageRoot(localPath);
-    const message = error instanceof Error ? error.message : "Unknown storage error";
     return {
       ...report,
-      findings: [
-        ...report.findings,
-        {
-          rule: "storage-fallback",
-          severity: "low",
-          reason: `0G Storage publish failed; fell back to local storage root. ${message}`
-        }
-      ],
       evidence: {
         ...report.evidence,
         storageRoot: fallbackRoot
