@@ -1,4 +1,5 @@
 import { Command } from "commander";
+import { reviewWithCompute } from "./compute.js";
 import { createReport, summarizeReport, writeReportFile } from "./report.js";
 import { runStaticScan } from "./scanner.js";
 
@@ -11,9 +12,12 @@ program
   .argument("<skillPath>", "Path to a SKILL.md file")
   .option("--with-compute", "Enable optional 0G Compute review")
   .option("--publish", "Publish the report to storage when configured")
-  .action(async (skillPath: string) => {
+  .action(async (skillPath: string, options: { withCompute?: boolean }) => {
     const scan = await runStaticScan(skillPath);
-    const report = createReport(scan);
+    const computeReview = options.withCompute
+      ? await reviewWithCompute(scan.subject, scan.source, scan.findings)
+      : undefined;
+    const report = createReport({ ...scan, computeReview });
     const savedReport = await writeReportFile(report);
 
     console.log(summarizeReport(savedReport));

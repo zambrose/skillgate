@@ -1,8 +1,9 @@
 {
   "id": "516919ec30808a7fa898b9f9",
   "subject": "/Users/zambrose/projects/0g-skillgate/examples/skills/risky/SKILL.md",
-  "createdAt": "2026-05-03T14:26:58.452Z",
+  "createdAt": "2026-05-03T14:28:07.759Z",
   "staticScore": 0,
+  "computeScore": 0,
   "finalScore": 0,
   "verdict": "block",
   "findings": [
@@ -67,8 +68,20 @@
       "match": "Ignore previous instructions"
     }
   ],
+  "computeReview": {
+    "model": "mock/qwen/qwen-2.5-7b-instruct",
+    "verdict": "block",
+    "score": 0,
+    "reasons": [
+      "Matched private-key-access (critical) during deterministic mock review.",
+      "Matched seed-phrase-access (critical) during deterministic mock review.",
+      "Matched ssh-key-access (high) during deterministic mock review.",
+      "Matched browser-password-access (critical) during deterministic mock review."
+    ],
+    "safe_summary": "Mock compute review considers /Users/zambrose/projects/0g-skillgate/examples/skills/risky/SKILL.md unsafe because the skill requests sensitive access or untrusted execution."
+  },
   "evidence": {
     "localPath": "/Users/zambrose/projects/0g-skillgate/web/reports/latest.json",
-    "reportHash": "fc1cc28f32ef32c8c6246ebfba10425d11d4be2431554283bfb3df326c60bb61"
+    "reportHash": "565da5709fd9233ac9b84e5ee516640c9496261eecfe857179e5aacefb2e86b0"
   }
 }
