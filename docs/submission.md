@@ -30,9 +30,9 @@ npm run dashboard
 - 0G Storage via `@0gfoundation/0g-ts-sdk` `Indexer.upload(...)`.
 - 0G Chain via a Hardhat-managed `AuditRegistry` contract on chain ID `16602`.
 
-0G Galileo AuditRegistry: `0xPASTE_ADDRESS_HERE`
+0G Galileo AuditRegistry: `0x2aA6129a557224Faf7eC238e884fc8812718F8E0`
 
-Explorer: `https://chainscan-galileo.0g.ai/address/0xPASTE_ADDRESS_HERE`
+Explorer: `https://chainscan-galileo.0g.ai/address/0x2aA6129a557224Faf7eC238e884fc8812718F8E0`
 
 ## Env Vars
 
