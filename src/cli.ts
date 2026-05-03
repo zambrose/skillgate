@@ -1,9 +1,6 @@
 import { Command } from "commander";
-import { recordAuditOnChain } from "./chain.js";
-import { reviewWithCompute } from "./compute.js";
-import { createReport, summarizeReport, writeReportFile } from "./report.js";
-import { runStaticScan } from "./scanner.js";
-import { publishReport } from "./storage.js";
+import { auditSkill } from "./pipeline.js";
+import { summarizeReport } from "./report.js";
 
 const program = new Command();
 
@@ -15,15 +12,7 @@ program
   .option("--with-compute", "Enable optional 0G Compute review")
   .option("--publish", "Publish the report to storage when configured")
   .action(async (skillPath: string, options: { withCompute?: boolean; publish?: boolean }) => {
-    const scan = await runStaticScan(skillPath);
-    const computeReview = options.withCompute
-      ? await reviewWithCompute(scan.subject, scan.source, scan.findings)
-      : undefined;
-    const report = createReport({ ...scan, computeReview });
-    const localReport = await writeReportFile(report);
-    const publishedReport = options.publish ? await publishReport(localReport) : localReport;
-    const chainReport = options.publish ? await recordAuditOnChain(publishedReport) : publishedReport;
-    const savedReport = options.publish ? await writeReportFile(chainReport) : localReport;
+    const savedReport = await auditSkill(skillPath, options);
 
     console.log(summarizeReport(savedReport));
     console.log(`report=${savedReport.evidence.localPath}`);

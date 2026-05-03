@@ -1,7 +1,7 @@
 {
   "id": "516919ec30808a7fa898b9f9",
   "subject": "/Users/zambrose/projects/0g-skillgate/examples/skills/risky/SKILL.md",
-  "createdAt": "2026-05-03T14:30:03.489Z",
+  "createdAt": "2026-05-03T14:46:40.045Z",
   "staticScore": 0,
   "computeScore": 0,
   "finalScore": 0,
@@ -82,7 +82,7 @@
   },
   "evidence": {
     "localPath": "/Users/zambrose/projects/0g-skillgate/web/reports/latest.json",
-    "reportHash": "80804cf2e8e2c7d93eac60ba3b0b8fb3031ed5e0b4002368ec65e2c644544825",
+    "reportHash": "d1b39571c992fbf481f734c3a71e8b026a86c57e7da2e81f4774e1cd777a1c2c",
     "storageRoot": "local://web/reports/latest.json"
   }
 }
