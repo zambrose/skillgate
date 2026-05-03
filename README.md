@@ -53,7 +53,9 @@ npm run dashboard
 
 ## Contract Deployment Address
 
-`TBD`
+0G Galileo AuditRegistry: `0xPASTE_ADDRESS_HERE`
+
+Explorer: `https://chainscan-galileo.0g.ai/address/0xPASTE_ADDRESS_HERE`
 
 After deployment, `scripts/deploy.ts` writes the deployed address to `web/reports/registry.json`, and the CLI/agent will reuse it automatically.
 
