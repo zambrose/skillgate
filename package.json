@@ -5,11 +5,11 @@
   "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "skillgate": "tsx src/cli.ts",
-    "agent:demo": "tsx examples/agents/skillgate-agent.ts",
+    "skillgate": "node --import tsx src/cli.ts",
+    "agent:demo": "node --import tsx examples/agents/skillgate-agent.ts",
     "deploy:0g": "hardhat run scripts/deploy.ts --network 0g-testnet",
     "compile:contracts": "hardhat compile",
-    "dashboard": "tsx scripts/dashboard.ts"
+    "dashboard": "node --import tsx scripts/dashboard.ts"
   },
   "dependencies": {
     "commander": "^12.1.0",
@@ -24,4 +24,3 @@
     "typescript": "^5.8.3"
   }
 }
-

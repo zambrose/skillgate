@@ -1,4 +1,6 @@
 import { Command } from "commander";
+import { createReport, summarizeReport, writeReportFile } from "./report.js";
+import { runStaticScan } from "./scanner.js";
 
 const program = new Command();
 
@@ -10,8 +12,13 @@ program
   .option("--with-compute", "Enable optional 0G Compute review")
   .option("--publish", "Publish the report to storage when configured")
   .action(async (skillPath: string) => {
-    console.log(`SkillGate scaffold ready. Scan pipeline not implemented yet for ${skillPath}.`);
+    const scan = await runStaticScan(skillPath);
+    const report = createReport(scan);
+    const savedReport = await writeReportFile(report);
+
+    console.log(summarizeReport(savedReport));
+    console.log(`report=${savedReport.evidence.localPath}`);
+    console.log(JSON.stringify(savedReport, null, 2));
   });
 
 await program.parseAsync(process.argv);
-
