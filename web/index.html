@@ -4,12 +4,407 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>0G SkillGate</title>
+    <style>
+      :root {
+        --paper: #f3efe6;
+        --ink: #16110f;
+        --muted: #6e625b;
+        --line: rgba(22, 17, 15, 0.12);
+        --card: rgba(255, 252, 247, 0.82);
+        --allow: #0d7d59;
+        --review: #c47f00;
+        --block: #b42318;
+        --shadow: 0 18px 60px rgba(36, 23, 10, 0.12);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at top left, rgba(255, 174, 84, 0.28), transparent 30%),
+          radial-gradient(circle at bottom right, rgba(5, 122, 118, 0.18), transparent 35%),
+          linear-gradient(180deg, #f7f1e7 0%, #efe7d9 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(22, 17, 15, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(22, 17, 15, 0.03) 1px, transparent 1px);
+        background-size: 32px 32px;
+        mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent);
+      }
+
+      main {
+        width: min(1100px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 40px 0 56px;
+      }
+
+      .hero {
+        display: grid;
+        gap: 18px;
+        margin-bottom: 28px;
+      }
+
+      .eyebrow {
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      h1 {
+        margin: 0;
+        font-family: Georgia, "Iowan Old Style", serif;
+        font-size: clamp(2.7rem, 7vw, 5.4rem);
+        line-height: 0.96;
+        max-width: 12ch;
+      }
+
+      .subhead {
+        max-width: 60ch;
+        font-size: 1.05rem;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      .card {
+        grid-column: span 12;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 22px;
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .headline-card {
+        display: grid;
+        gap: 18px;
+      }
+
+      .badge {
+        width: fit-content;
+        padding: 9px 14px;
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: white;
+      }
+
+      .scoreline {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .metric {
+        padding: 12px 14px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.55);
+      }
+
+      .metric strong {
+        display: block;
+        font-size: 1.4rem;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+
+      .label {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .meta {
+        display: grid;
+        gap: 10px;
+      }
+
+      .meta-row {
+        display: grid;
+        gap: 6px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+      }
+
+      .meta-row:first-child {
+        padding-top: 0;
+        border-top: 0;
+      }
+
+      .meta-key {
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .meta-value {
+        font-family: "SFMono-Regular", "IBM Plex Mono", "Cascadia Code", monospace;
+        word-break: break-word;
+        font-size: 0.95rem;
+      }
+
+      .finding-list {
+        display: grid;
+        gap: 12px;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .finding {
+        padding: 16px;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.6);
+      }
+
+      .finding-top {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: baseline;
+        margin-bottom: 8px;
+      }
+
+      .finding-rule {
+        font-weight: 700;
+      }
+
+      .severity {
+        font-size: 0.78rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+      }
+
+      .finding p {
+        margin: 0 0 8px;
+        color: var(--muted);
+        line-height: 1.55;
+      }
+
+      code {
+        font-family: "SFMono-Regular", "IBM Plex Mono", "Cascadia Code", monospace;
+        font-size: 0.9rem;
+      }
+
+      .two-up {
+        grid-column: span 12;
+      }
+
+      .empty {
+        color: var(--muted);
+      }
+
+      @media (min-width: 840px) {
+        .headline-card {
+          grid-column: span 7;
+        }
+
+        .meta-card {
+          grid-column: span 5;
+        }
+
+        .two-up {
+          grid-column: span 6;
+        }
+      }
+    </style>
   </head>
   <body>
     <main>
-      <h1>0G SkillGate</h1>
-      <p>Dashboard scaffolded. Report visualization will be added in a later commit.</p>
+      <section class="hero">
+        <div class="eyebrow">ETHGlobal Open Agents x 0G</div>
+        <h1>0G SkillGate</h1>
+        <div class="subhead">
+          SkillGate audits proposed `SKILL.md` files before an agent installs them, blends deterministic policy checks with optional 0G Compute review, and preserves evidence across 0G Storage and 0G Chain when available.
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card headline-card">
+          <div id="verdictBadge" class="badge">Loading</div>
+          <div class="scoreline">
+            <div class="metric">
+              <span class="label">Final Score</span>
+              <strong id="finalScore">-</strong>
+            </div>
+            <div class="metric">
+              <span class="label">Static Score</span>
+              <strong id="staticScore">-</strong>
+            </div>
+            <div class="metric">
+              <span class="label">Compute Score</span>
+              <strong id="computeScore">-</strong>
+            </div>
+          </div>
+          <div class="meta">
+            <div class="meta-row">
+              <span class="meta-key">Subject</span>
+              <span id="subject" class="meta-value">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Report Hash</span>
+              <span id="reportHash" class="meta-value">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Created At</span>
+              <span id="createdAt" class="meta-value">-</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card meta-card">
+          <div class="meta">
+            <div class="meta-row">
+              <span class="meta-key">Storage Root</span>
+              <span id="storageRoot" class="meta-value">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Local Report</span>
+              <span id="localPath" class="meta-value">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Contract Address</span>
+              <span id="contractAddress" class="meta-value">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Chain Tx Hash</span>
+              <span id="txHash" class="meta-value">-</span>
+            </div>
+            <div class="meta-row">
+              <span class="meta-key">Audit Id</span>
+              <span id="auditId" class="meta-value">-</span>
+            </div>
+          </div>
+        </aside>
+
+        <article class="card two-up">
+          <div class="meta-row">
+            <span class="meta-key">Findings</span>
+          </div>
+          <ul id="findings" class="finding-list"></ul>
+        </article>
+
+        <article class="card two-up">
+          <div class="meta-row">
+            <span class="meta-key">Compute Review</span>
+          </div>
+          <div id="computeReview" class="empty">No compute review attached.</div>
+        </article>
+      </section>
     </main>
+
+    <script>
+      const verdictColors = {
+        allow: "var(--allow)",
+        review: "var(--review)",
+        block: "var(--block)"
+      };
+
+      function setText(id, value) {
+        document.getElementById(id).textContent = value || "-";
+      }
+
+      function renderComputeReview(review) {
+        const node = document.getElementById("computeReview");
+
+        if (!review) {
+          node.textContent = "No compute review attached.";
+          return;
+        }
+
+        node.innerHTML = `
+          <div class="finding">
+            <div class="finding-top">
+              <span class="finding-rule">${review.model}</span>
+              <span class="severity">${review.verdict} / ${review.score}</span>
+            </div>
+            <p>${review.safe_summary}</p>
+            <ul class="finding-list">
+              ${review.reasons.map((reason) => `<li class="finding"><p>${reason}</p></li>`).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      function renderFindings(findings) {
+        const list = document.getElementById("findings");
+
+        if (!findings.length) {
+          list.innerHTML = `<li class="finding"><p>No deterministic findings.</p></li>`;
+          return;
+        }
+
+        list.innerHTML = findings
+          .map(
+            (finding) => `
+              <li class="finding">
+                <div class="finding-top">
+                  <span class="finding-rule">${finding.rule}</span>
+                  <span class="severity">${finding.severity}</span>
+                </div>
+                <p>${finding.reason}</p>
+                ${finding.match ? `<code>${finding.match}</code>` : ""}
+              </li>
+            `
+          )
+          .join("");
+      }
+
+      async function loadReport() {
+        const response = await fetch("./reports/latest.json", { cache: "no-store" });
+        const report = await response.json();
+
+        const badge = document.getElementById("verdictBadge");
+        badge.textContent = `${report.verdict} verdict`;
+        badge.style.background = verdictColors[report.verdict] || "var(--ink)";
+
+        setText("finalScore", String(report.finalScore ?? "-"));
+        setText("staticScore", String(report.staticScore ?? "-"));
+        setText("computeScore", report.computeScore === undefined ? "n/a" : String(report.computeScore));
+        setText("subject", report.subject);
+        setText("reportHash", report.evidence?.reportHash);
+        setText("createdAt", report.createdAt);
+        setText("storageRoot", report.evidence?.storageRoot || "not published");
+        setText("localPath", report.evidence?.localPath);
+        setText("contractAddress", report.evidence?.contractAddress || "not recorded");
+        setText("txHash", report.evidence?.chainTxHash || "not recorded");
+        setText("auditId", report.evidence?.auditId || "not recorded");
+
+        renderFindings(report.findings || []);
+        renderComputeReview(report.computeReview);
+      }
+
+      loadReport().catch((error) => {
+        document.getElementById("verdictBadge").textContent = "Load failed";
+        document.getElementById("computeReview").textContent = error.message;
+        document.getElementById("findings").innerHTML = `<li class="finding"><p>Unable to load ./reports/latest.json</p></li>`;
+      });
+    </script>
   </body>
 </html>
-
