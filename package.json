@@ -1,0 +1,27 @@
+{
+  "name": "0g-skillgate",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "skillgate": "tsx src/cli.ts",
+    "agent:demo": "tsx examples/agents/skillgate-agent.ts",
+    "deploy:0g": "hardhat run scripts/deploy.ts --network 0g-testnet",
+    "compile:contracts": "hardhat compile",
+    "dashboard": "tsx scripts/dashboard.ts"
+  },
+  "dependencies": {
+    "commander": "^12.1.0",
+    "ethers": "^6.15.0",
+    "openai": "^4.104.0"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^4.0.1",
+    "@types/node": "^22.15.0",
+    "hardhat": "^3.0.1",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}
+
